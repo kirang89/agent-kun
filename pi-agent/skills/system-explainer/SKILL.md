@@ -2,6 +2,7 @@
 name: system-explainer
 description: Build a layered, evidence-backed mental model of a local project or GitHub repository as Markdown or offline HTML. Use when onboarding to a codebase or explaining its glossary, domain model, architecture, primary workflows, repository map, dependencies, and technology stack.
 compatibility: Requires read-only file inspection, filesystem writes, git for GitHub sources, and curl for HTML Mermaid assets.
+disable-model-invocation: true
 ---
 
 # System Explainer

@@ -166,7 +166,9 @@ export class InteractiveForm implements Component, Focusable {
 		}
 
 		// Option navigation
-		const optionCount = currentTab.options.length + (currentTab.allowCustom ? 1 : 0);
+		// Every tab always includes the free-form option, regardless of the legacy
+		// allowCustom flag supplied by callers.
+		const optionCount = currentTab.options.length + 1;
 		const cursor = this.optionCursor[tabId] ?? 0;
 
 		if (matchesKey(data, Key.up)) {
@@ -184,7 +186,7 @@ export class InteractiveForm implements Component, Focusable {
 
 		// Selection
 		if (matchesKey(data, Key.enter) || matchesKey(data, Key.space)) {
-			const isCustomOption = currentTab.allowCustom && cursor === currentTab.options.length;
+			const isCustomOption = cursor === currentTab.options.length;
 
 			if (isCustomOption) {
 				// Enter custom input mode
@@ -224,7 +226,7 @@ export class InteractiveForm implements Component, Focusable {
 		const numKey = parseInt(data, 10);
 		if (!isNaN(numKey) && numKey >= 1 && numKey <= optionCount) {
 			const optionIndex = numKey - 1;
-			const isCustomOption = currentTab.allowCustom && optionIndex === currentTab.options.length;
+			const isCustomOption = optionIndex === currentTab.options.length;
 
 			if (isCustomOption) {
 				this.customInputMode[tabId] = true;
@@ -332,16 +334,23 @@ export class InteractiveForm implements Component, Focusable {
 					const num = t.fg("dim", `${idx + 1}.`);
 					const label = isCursor ? t.fg("accent", opt.label) : opt.label;
 
-					lines.push(truncateToWidth(`${prefix}${num} ${checkbox} ${label}`, width));
+					const optionPrefix = `${prefix}${num} ${checkbox} `;
+					lines.push(truncateToWidth(`${optionPrefix}${label}`, width));
 
 					if (opt.description) {
-						const descIndent = "       ";
-						lines.push(truncateToWidth(`${descIndent}${t.fg("muted", opt.description)}`, width));
+						// Keep every wrapped description line aligned with the option label,
+						// not its marker.
+						const descIndent = " ".repeat(visibleWidth(optionPrefix));
+						const descriptionWidth = Math.max(1, width - descIndent.length);
+						const wrappedDescription = wrapTextWithAnsi(t.fg("muted", opt.description), descriptionWidth);
+						for (const line of wrappedDescription) {
+							lines.push(truncateToWidth(`${descIndent}${line}`, width));
+						}
 					}
 				});
 
-				// Custom input option
-				if (currentTab.allowCustom) {
+				// Custom input is always the last option.
+				{
 					const customIdx = currentTab.options.length;
 					const isCursor = customIdx === cursor && !isCustomMode;
 					const hasCustom = !!response?.customText;

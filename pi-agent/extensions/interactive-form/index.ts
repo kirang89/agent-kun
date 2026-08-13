@@ -29,7 +29,8 @@ Guidelines:
 - Include helpful option descriptions when useful
 - Use "single" selection for mutually exclusive choices
 - Use "multiple" selection when user can pick several options
-- Set allowCustom: true when predefined options might not cover all cases`,
+- A final "Type something" option is always added to every tab
+- allowCustom is accepted for backwards compatibility but no longer changes the form`,
 
 		parameters: Type.Object({
 			title: Type.String({ description: "Form title displayed at the top" }),
@@ -49,10 +50,12 @@ Guidelines:
 					selectionType: StringEnum(["single", "multiple"] as const, {
 						description: "single = radio buttons (one choice), multiple = checkboxes (many choices)",
 					}),
-					allowCustom: Type.Boolean({
-						description: "If true, adds a 'Type something' option for custom input",
-						default: true,
-					}),
+					allowCustom: Type.Optional(
+						Type.Boolean({
+							description: "Deprecated: a 'Type something' option is always added",
+							default: true,
+						})
+					),
 				}),
 				{ description: "Array of tabs/questions to present" }
 			),
@@ -128,7 +131,8 @@ export interface TabConfig {
 		description?: string;
 	}>;
 	selectionType: "single" | "multiple";
-	allowCustom: boolean;
+	/** Deprecated; the free-form option is always available. */
+	allowCustom?: boolean;
 }
 
 export interface TabResponse {
