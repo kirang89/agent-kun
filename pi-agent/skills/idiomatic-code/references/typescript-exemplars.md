@@ -23,12 +23,12 @@ What to avoid:
 - copying the same contract into API, CLI, and frontend
 - forcing consumers to remember raw string literals when a named constant exists
 
-## Positive Example: Convex Public Functions
+## Positive Example: Backend Endpoints
 
 What makes this a good example:
 
 - one exported function per job
-- `args` and `returns` next to the handler
+- input and return types next to the handler
 - typed `null` or explicit object return shapes for normal outcomes
 - clear names like `getProfile`, `listMembers`, and `getMemberCount`
 

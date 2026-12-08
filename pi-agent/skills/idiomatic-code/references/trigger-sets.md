@@ -8,7 +8,7 @@ Use this reference to keep `idiomatic-code` discoverable without letting it abso
 - "Improve the naming on this interface."
 - "This abstraction has too much magic."
 - "Split this generic execute flow into something clearer."
-- "Make this Convex function surface more explicit."
+- "Make this backend endpoint surface more explicit."
 - "This server action interface is confusing."
 - "Should this type live in the shared package?"
 - "Help me make this library surface more idiomatic."

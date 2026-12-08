@@ -20,8 +20,8 @@ Use this reference when the code still feels confusing after a first simplificat
 6. Issue: A server action or route handler is the only place where the real business contract exists.
    Fix: Define the plain domain input first, then wrap it with the framework-specific transport layer.
 
-7. Issue: A Convex query exposes multiple behaviors through include flags or action fields.
-   Fix: Split it into separate exported functions and add `returns` validators for each shape.
+7. Issue: A query endpoint exposes multiple behaviors through include flags or action fields.
+   Fix: Split it into separate exported functions with an explicit return type for each shape.
 
 8. Issue: Comments or JSDoc only translate the next line into English.
    Fix: Rewrite them to explain return value, side effects, invariants, and expected failures.

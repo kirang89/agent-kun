@@ -7,7 +7,7 @@ Use this rubric to design or rewrite TypeScript code so the interface is obvious
 Start with what a consumer reads first:
 
 - exported functions
-- Convex query, mutation, and action names
+- backend endpoint and RPC names
 - shared type names
 - constructor or factory arguments
 - option names
@@ -94,12 +94,12 @@ Prefer:
 
 - plain functions under `"use server"` wrappers
 - parsing `FormData` only at the action boundary
-- Convex `args` and `returns` close to the exported function
+- explicit input and return types close to the exported endpoint
 - transport-neutral domain functions below route handlers and actions
 
 Avoid:
 
-- making `FormData`, `Request`, or `ctx` the core business API
+- making `FormData`, `Request`, or framework context objects the core business API
 - hiding the real contract behind server/client mode switches
 - mixing framework wiring and domain naming in one exported surface
 

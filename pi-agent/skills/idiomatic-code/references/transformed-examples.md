@@ -60,65 +60,56 @@ Why this is better:
 - Required fields are obvious.
 - Callers no longer infer behavior from `mode` and optional ids.
 
-## Convex Example: Separate Queries, Make Returns Visible
+## Endpoint Example: Separate Queries, Make Returns Visible
 
 ### Before
 
 ```ts
-export const getNamespaceState = query({
-  args: {
-    slug: v.string(),
-    includeMembers: v.boolean(),
-    includeInvites: v.boolean(),
-  },
-  handler: async (ctx, args) => {
-    const namespace = await loadNamespaceBySlug(ctx, args.slug);
-    if (!namespace) {
-      return null;
-    }
+export async function getNamespaceState(input: {
+  slug: string;
+  includeMembers: boolean;
+  includeInvites: boolean;
+}) {
+  const namespace = await loadNamespaceBySlug(input.slug);
+  if (!namespace) {
+    return null;
+  }
 
-    return {
-      namespace,
-      members: args.includeMembers ? await loadMembers(ctx, namespace._id) : [],
-      invites: args.includeInvites ? await loadInvites(ctx, namespace._id) : [],
-    };
-  },
-});
+  return {
+    namespace,
+    members: input.includeMembers ? await loadMembers(namespace.id) : [],
+    invites: input.includeInvites ? await loadInvites(namespace.id) : [],
+  };
+}
 ```
 
 ### After
 
 ```ts
-export const getNamespaceProfile = query({
-  args: { slug: v.string() },
-  returns: v.union(namespaceProfileValidator, v.null()),
-  handler: async (ctx, args) => {
-    return loadNamespaceProfile(ctx, args.slug);
-  },
-});
+export async function getNamespaceProfile(
+  slug: string,
+): Promise<NamespaceProfile | null> {
+  return loadNamespaceProfile(slug);
+}
 
-export const listNamespaceMembers = query({
-  args: { slug: v.string() },
-  returns: v.union(v.array(namespaceMemberValidator), v.null()),
-  handler: async (ctx, args) => {
-    return loadNamespaceMembers(ctx, args.slug);
-  },
-});
+export async function listNamespaceMembers(
+  slug: string,
+): Promise<NamespaceMember[] | null> {
+  return loadNamespaceMembers(slug);
+}
 
-export const listNamespaceInvites = query({
-  args: { slug: v.string() },
-  returns: v.union(v.array(namespaceInviteValidator), v.null()),
-  handler: async (ctx, args) => {
-    return loadNamespaceInvites(ctx, args.slug);
-  },
-});
+export async function listNamespaceInvites(
+  slug: string,
+): Promise<NamespaceInvite[] | null> {
+  return loadNamespaceInvites(slug);
+}
 ```
 
 Why this is better:
 
-- Each exported query does one job.
+- Each exported function does one job.
 - Consumers do not toggle behavior with booleans.
-- The frontend gets precise generated types from `returns` validators.
+- The frontend sees each return shape in the signature.
 
 ## Server Action Example: Keep Framework Glue At The Edge
 

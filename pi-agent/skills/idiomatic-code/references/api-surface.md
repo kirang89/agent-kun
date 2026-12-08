@@ -30,7 +30,7 @@ Examples:
 - `NamespaceType` plus `Namespace`
 - `PartType` plus `Part`
 
-### Convex Functions
+### Backend Endpoints
 
 Prefer one exported function per job:
 
@@ -38,8 +38,8 @@ Prefer one exported function per job:
 - `listMembers`
 - `dismiss`
 
-Keep `args`, `returns`, and the handler together.
-If the frontend depends on the return shape, add a `returns` validator.
+Keep the input type, return type, and handler together.
+If the frontend depends on the return shape, declare it explicitly.
 
 ### Server Actions
 

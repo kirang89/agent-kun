@@ -5,7 +5,7 @@ Use these patterns when the user wants a concrete rewrite path, not just general
 1. Rewrite a generic `execute`, `handle`, or `save` API into named functions.
 2. Split one function with `mode` or boolean behavior flags into separate domain actions.
 3. Move a shared contract into a shared package so API, CLI, and frontend consume one type.
-4. Add `returns` validators to Convex public functions so the frontend gets a visible contract.
+4. Give public endpoints explicit return types so the frontend gets a visible contract.
 5. Pull `FormData`, `Request`, and server/client wrappers to the edge and expose a plain function underneath.
 6. Replace `undefined` or ad hoc error strings with a visible failure contract.
 7. Rename exported symbols so the call site uses domain words instead of framework words.

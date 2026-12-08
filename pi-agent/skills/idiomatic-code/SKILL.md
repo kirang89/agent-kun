@@ -1,6 +1,6 @@
 ---
 name: idiomatic-code
-description: Designs and rewrites public TypeScript interfaces, shared types, Convex functions, server actions, and library APIs so they are idiomatic, explicit, and easy to consume. Use when asked to make an API or interface clearer, improve naming, reduce flags or generic execute/handle entry points, make server/client or transport boundaries obvious, or turn clever abstractions into plain functions or small objects.
+description: Designs and rewrites public TypeScript interfaces, shared types, backend endpoints, server actions, and library APIs so they are idiomatic, explicit, and easy to consume. Use when asked to make an API or interface clearer, improve naming, reduce flags or generic execute/handle entry points, make server/client or transport boundaries obvious, or turn clever abstractions into plain functions or small objects.
 ---
 
 # Idiomatic Code
@@ -12,7 +12,7 @@ Optimize for call-site clarity, explicit contracts, and names that match the cal
 
 - Public TypeScript API and interface design
 - Shared contracts in a shared package
-- Convex query, mutation, and action surfaces
+- Backend endpoint and RPC surfaces
 - Next.js server actions and form boundaries
 - Naming functions, types, modules, and options
 - Contract-focused comments and JSDoc
@@ -24,7 +24,7 @@ Do not use this skill for generic cleanup, formatting, lint-only refactors, or p
 | Situation | Read |
 | --- | --- |
 | TypeScript interfaces, shared types, or library APIs | `references/principles.md`, `references/api-surface.md`, `references/typescript-exemplars.md`, `references/transformed-examples.md` |
-| Convex public functions or typed frontend consumers | `references/principles.md`, `references/api-surface.md`, `references/typescript-exemplars.md`, `references/transformed-examples.md` |
+| Backend endpoints or typed frontend consumers | `references/principles.md`, `references/api-surface.md`, `references/typescript-exemplars.md`, `references/transformed-examples.md` |
 | Server actions, `FormData`, or server/client boundary cleanup | `references/api-surface.md`, `references/typescript-exemplars.md`, `references/transformed-examples.md` |
 | "Show me a concrete rewrite" | `references/common-use-cases.md`, `references/transformed-examples.md` |
 | "Why does this still feel confusing?" | `references/troubleshooting-workarounds.md`, `references/principles.md` |
@@ -48,7 +48,7 @@ When multiple designs work, choose the one that makes the exported name, input s
 4. Make behavior explicit.
    Show required inputs, optional inputs, side effects, nullability, and expected failures in the interface itself.
 5. Keep framework machinery at the edge.
-   Parse `FormData`, HTTP requests, Convex `ctx`, and CLI flags at boundaries. Call plain domain functions underneath.
+   Parse `FormData`, HTTP requests, framework context objects, and CLI flags at boundaries. Call plain domain functions underneath.
 6. Rewrite comments and JSDoc last.
    Keep comments that explain why the code exists, the rationale for a choice, or constraints the code cannot reveal. Remove comments that restate what is visible from names, types, or control flow.
 7. Let context carry meaning.
@@ -63,14 +63,14 @@ When multiple designs work, choose the one that makes the exported name, input s
 | Domain names at the call site | Generic names like `manager`, `service`, `utils`, or `data` |
 | Options that add data, not semantics | Boolean flags or `mode` fields that change the job |
 | Small tagged unions or typed `null` when absence is normal | Ambiguous `undefined`, hidden throws, or ad hoc error strings |
-| Convex `args` and `returns` next to the handler | Query results whose shape is only discoverable in the body |
+| Explicit input and return types on exported endpoints | Results whose shape is only discoverable in the body |
 | Plain functions under server actions and route handlers | Framework wrappers that define the core interface |
 
 ## Stack-Specific Guidance
 
 - Put contracts consumed by more than one package in the repo's shared package.
 - Prefer constants and literal unions that read well at call sites.
-- For public Convex functions, add `returns` validators so generated frontend types stay precise.
+- For public endpoints, declare return types (or validators, if the framework has them) so frontend types stay precise.
 - When a server action exists only to parse a request and call business logic, keep the business logic in a plain module function.
 - Keep shared type names concrete: `Namespace`, `DocumentMetadata`, `VisibilityValue`, not `Data`, `Payload`, or `Context`.
 
