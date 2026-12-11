@@ -49,16 +49,14 @@ Run on `git diff $BASE...HEAD`, plus `git status --porcelain` for local scope. E
 | # | Check | Hit |
 |---|---|---|
 | H1 | Stray files | Plans, reports, scratch notes, agent or editor config, temp scripts, logs, screenshots, build output |
-| H2 | Formatting-only files | `git diff -w --ignore-blank-lines` is empty for the file, the plain diff is not |
-| H3 | Unrelated files | The intent does not explain the file |
-| H4 | File size | A file crosses 1000 lines |
-| H5 | New dependencies | Not covered by the standard library or an existing dependency; version not pinned |
-| H6 | Version or status words | New names containing `v1`/`v2`, `stable`, `legacy`, `new`, `old`, `temp` |
-| H7 | Hardcoded values and fallbacks | URL or host literals; a literal default for a missing value; unexplained numbers or strings in logic |
-| H8 | Swallowed errors | A handler that does nothing, returns an empty value, or logs and continues. Also a lens A candidate |
-| H9 | Leftovers | Focused or skipped tests, debug output, breakpoints, new TODO/FIXME, test-only bypasses in production code |
-| H10 | Added comments | List for lens D |
-| H11 | Mixed commits | A commit in `git log $BASE..HEAD` that both moves or renames code and changes behaviour |
+| H2 | Unrelated files | The intent does not explain the file |
+| H3 | File size | A file crosses 1000 lines |
+| H4 | New dependencies | Not covered by the standard library or an existing dependency; version not pinned |
+| H5 | Hardcoded values and fallbacks | URL or host literals; a literal default for a missing value; unexplained numbers or strings in logic |
+| H6 | Swallowed errors | A handler that does nothing, returns an empty value, or logs and continues. Also a lens A candidate |
+| H7 | Leftovers | Focused or skipped tests, debug output, breakpoints, new TODO/FIXME, test-only bypasses in production code |
+| H8 | Added comments | List for lens D |
+| H9 | Mixed commits | A commit in `git log $BASE..HEAD` that both moves or renames code and changes behaviour |
 
 ## 4. Lenses
 
