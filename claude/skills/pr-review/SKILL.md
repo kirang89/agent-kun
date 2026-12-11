@@ -182,47 +182,18 @@ Merge candidates with one root cause, and list the other locations.
 
 ## 6. Triage
 
-### 6a. Judgments
+Put each finding in one section:
 
-Answer from the candidate's fields, the intent and the domain facts only. When two levels fit, pick the lower one. Before sorting, write a table with each answer and a one-line reason that cites a field.
+1. **Validated issues:** reproduced, or traced from an entry point.
+2. **Needs a targeted test or spike:** would matter if real, but not yet proven.
+3. **Good to have:** tests, simplification, naming, hygiene, and other low-impact improvements.
+4. **Not enough evidence or not practical:** tag each `no-evidence`, `deliberate`, `pre-existing`, `unlikely` or `no-impact`.
 
-| Question | Levels |
-|---|---|
-| `supported`: does `evidence` do what `claim` says? Judge only the shown code. | yes / no (no also if the needed code is not shown) |
-| `likelihood` of `trigger` in real use, given the domain facts | 0 impossible · 1 rare or contrived · 2 uncommon but real · 3 common |
-| `impact` if it happens | 0 no observable effect · 1 harder to read, change or test, or slower · 2 limited, recoverable wrong behaviour · 3 data loss, security exposure, crash or broad breakage |
-| `deliberate`: do the intent or PR description state it as a choice? | yes / no |
-| `breaks_existing`: does something that works today stop working for users, clients, stored data or a public API? | yes / no |
+A missing regression test for a section 1 bug is attached to that bug.
 
-### 6b. Section (first match wins)
+Give each finding a priority from P0 to P3 by how bad it would be, how likely it is in real use given the domain facts, and whether it breaks something that works today. A P0 in section 1 is a merge blocker. A P0 in section 2 is a potential blocker; name the spike that settles it. Nothing in section 4 blocks a merge.
 
-| # | Condition | Section |
-|---|---|---|
-| 1 | `evidence_found` false; or `supported` no; or `deliberate` yes; or `introduced` is `pre-existing`; or lens is `correctness`, `compat`, `security`, `perf` or `style` and either `impact` is 0 or (`likelihood` is 0 and `breaks_existing` is no) | 4. Not enough evidence or not practical |
-| 2 | lens is `tests`, `simplify`, `naming`, `hygiene`, `perf` or `style`; or `impact` ≤ 1 | 3. Good to have |
-| 3 | `proof` is `reproduced` or `traced` | 1. Validated issues |
-| 4 | everything else | 2. Needs a targeted test or spike |
-
-- A missing regression test for a section 1 bug is attached to that bug.
-- Hygiene hits from step 3 go to section 3.
-- Each section 4 item gets one reason tag: `no-evidence`, `deliberate`, `pre-existing`, `unlikely` or `no-impact`.
-
-### 6c. Priority
-
-From `impact` (I), `likelihood` (L) and `breaks_existing` (B), regardless of section:
-
-| Priority | Condition |
-|---|---|
-| P0 | (I = 3 and L ≥ 2) or B yes |
-| P1 | I ≥ 2 and L ≥ 2 |
-| P2 | I ≥ 2, or I ≥ 1 and `fix_size` is not large |
-| P3 | everything else |
-
-A P0 in section 1 is a merge blocker. A P0 in section 2 is a potential blocker; name the spike that settles it. Nothing in section 4 blocks a merge.
-
-### 6d. Order
-
-List sections 1 → 4. Within a section, sort by priority, then impact and likelihood (high first), then `fix_size` (trivial first). Number items 1…n across the whole report, so #1 is the most important validated issue.
+List sections 1 → 4, highest priority first within each. Number items 1…n across the whole report.
 
 ## 7. Report
 
@@ -256,11 +227,3 @@ Reply by number, e.g. "fix 1, 2. test 4. defer 6. explain 9."
 ```
 
 In validation mode, give each item `Verdict: Confirmed | Partly | Not a bug | Intended`. `Not a bug` and `Intended` go to section 4.
-
-## 8. Replies
-
-- **explain N:** walk through the problem and fix step by step with a concrete example. Show data shapes, or main versus the change, when it helps.
-- **test N:** run the spike, move the item to section 1 or 4, and report the result.
-- **fix N:** write a failing test first if behaviour changes, make the smallest change, run the tests, and commit only the relevant files, one concern per commit.
-- **defer N:** draft an issue with the problem, example and fix. Do not file it unless asked.
-- **Every turn:** end with what changed, what is committed and pushed, and the absolute paths of files you wrote. Once the user is done, offer to remove the review worktree.
