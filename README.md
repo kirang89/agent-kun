@@ -50,6 +50,16 @@ Task-specific instructions that guide the agent for particular workflows.
 | [tufte-design-visualization](pi-agent/skills/tufte-design-visualization/) | Apply Edward Tufte's principles to data visualisations and analytical UIs |
 | [update-changelog](pi-agent/skills/update-changelog/) | Guidance for updating changelogs with changes between releases |
 
+## Claude Code
+
+`claude/` mirrors a project's `.claude/` directory.
+
+| Skill | Description |
+|-------|-------------|
+| [pr-review](claude/skills/pr-review/) | Review a diff, branch or PR for correctness, test gaps and simplifications; ranks findings by proof and priority and calls out merge blockers |
+
+To use it in a project, copy or symlink a skill into that project's `.claude/skills/`, or into `~/.claude/skills/` for every project.
+
 ## Themes
 
 Custom color schemes for the pi agent TUI.
