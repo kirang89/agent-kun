@@ -64,7 +64,7 @@ Run on `git diff $BASE...HEAD`, plus `git status --porcelain` for local scope. E
 
 Read every changed hunk with its callers. Ask only these questions, in this order.
 
-For a large diff (roughly 500+ changed lines), if you can run subagents, give each lens to its own subagent with the intent, domain facts, conventions and diff. Each returns candidates in the step 5 shape. Settle every returned candidate's facts yourself in step 5.
+For a large diff (roughly 500+ changed lines), if you can run subagents, give each lens to its own subagent with the intent, domain facts, conventions and diff. Each returns findings with the details listed in step 5. Settle their facts yourself.
 
 **A. Correctness**
 1. Trace each changed path from its callers with realistic input. Can a result be wrong, data be lost, or anything crash?
@@ -147,38 +147,17 @@ For a large diff (roughly 500+ changed lines), if you can run subagents, give ea
 
 ## 5. Candidates
 
-Fill what you know; leave the rest empty.
+For each finding, write down: the claim in one sentence, `path:line`, the quoted code, the steps that trigger it, what goes wrong, the domain facts it relies on, the simplest fix and its size, and the cheapest test that would settle it. Leave out what you don't know.
 
-```json
-{
-  "claim": "one defect, one sentence",
-  "lens": "correctness | compat | security | tests | simplify | naming | hygiene | perf | style",
-  "location": "path:line",
-  "evidence": "verbatim code from that location",
-  "trigger": "concrete steps that lead to the problem",
-  "impact": "what the user or the system gets wrong",
-  "relies_on": ["domain facts used"],
-  "fix": "simplest fix",
-  "fix_size": "trivial | small | large",
-  "spike": "cheapest test or experiment that would prove or disprove it"
-}
-```
+Then settle three facts with commands, not judgment:
 
-Settle three facts with commands, not judgment:
-
-1. `evidence_found`: a search finds the evidence text at `location`.
-2. `introduced`:
-   - `diff`: the line is in the diff;
-   - `made-reachable`: name the changed line that exposes it;
-   - `pre-existing`: the code behaves the same on `BASE`.
-3. `proof`:
-   - `reproduced`: record the command;
-   - `traced`: entry point → … → line;
-   - `inferred`: neither.
+1. **Evidence found:** a search finds the quoted code at that location.
+2. **Introduced:** the line is in the diff; or the diff makes it reachable (name the changed line); or it is pre-existing (same behaviour on `BASE`).
+3. **Proof:** reproduced (record the command), traced (entry point → … → line), or inferred.
 
 Reproduce when it is cheap: a failing test, a scratch repo in `$TMPDIR`, real local data or the local stack. A repro on invented data does not count.
 
-Merge candidates with one root cause, and list the other locations.
+Merge findings with one root cause, and list the other locations.
 
 ## 6. Triage
 
