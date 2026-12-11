@@ -46,10 +46,19 @@ Task-specific instructions that guide the agent for particular workflows.
 | [improve-codebase-architecture](pi-agent/skills/improve-codebase-architecture/) | Find architectural improvement opportunities and deepen shallow modules |
 | [plain-prose](pi-agent/skills/plain-prose/) | Write and revise clear, concise user-facing prose |
 | [playwright-cli](pi-agent/skills/playwright-cli/) | Browser automation for web testing, screenshots, and data extraction |
-| [pr-review](pi-agent/skills/pr-review/) | Review a diff, branch or PR for correctness, test gaps and simplifications; ranks findings by proof and priority and calls out merge blockers |
 | [system-explainer](pi-agent/skills/system-explainer/) | Explain complex systems and codebases clearly |
 | [tufte-design-visualization](pi-agent/skills/tufte-design-visualization/) | Apply Edward Tufte's principles to data visualisations and analytical UIs |
 | [update-changelog](pi-agent/skills/update-changelog/) | Guidance for updating changelogs with changes between releases |
+
+## Claude Code
+
+`claude/` mirrors a project's `.claude/` directory.
+
+| Skill | Description |
+|-------|-------------|
+| [pr-review](claude/skills/pr-review/) | Review a diff, branch or PR for correctness, test gaps and simplifications; ranks findings by proof and priority and calls out merge blockers |
+
+To use it in a project, copy or symlink a skill into that project's `.claude/skills/`, or into `~/.claude/skills/` for every project.
 
 ## Themes
 
